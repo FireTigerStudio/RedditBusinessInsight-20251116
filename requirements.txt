@@ -1,0 +1,6 @@
+# Python requirements for local development/testing (if needed)
+# This project primarily uses JavaScript/Cloudflare Workers
+# but this file is included for any Python-based tooling
+
+requests==2.31.0
+python-dotenv==1.0.0

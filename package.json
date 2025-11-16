@@ -1,0 +1,24 @@
+{
+  "name": "reddit-business-insights",
+  "version": "1.0.0",
+  "description": "MVP for discovering Reddit pain points and generating business execution plans",
+  "scripts": {
+    "dev:reddit": "wrangler dev --config workers/wrangler-reddit.toml",
+    "dev:mistral": "wrangler dev --config workers/wrangler-mistral.toml --port 8788",
+    "deploy:reddit": "wrangler deploy --config workers/wrangler-reddit.toml",
+    "deploy:mistral": "wrangler deploy --config workers/wrangler-mistral.toml",
+    "deploy:all": "npm run deploy:reddit && npm run deploy:mistral"
+  },
+  "keywords": [
+    "reddit",
+    "business",
+    "ai",
+    "mistral",
+    "cloudflare"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}

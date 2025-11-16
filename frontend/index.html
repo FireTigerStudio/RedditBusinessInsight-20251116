@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reddit Business Insights</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white min-h-screen">
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200">
+        <div class="max-w-5xl mx-auto px-6 py-8">
+            <h1 class="text-4xl font-semibold text-gray-900 tracking-tight">Reddit Business Insights</h1>
+            <p class="mt-2 text-gray-600">Discover pain points and generate actionable business plans</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-6 py-12">
+        <!-- Search Section -->
+        <section class="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-6">Search for Pain Points</h2>
+            
+            <div class="space-y-4">
+                <!-- Subreddit Input -->
+                <div>
+                    <label for="subreddit" class="block text-sm font-medium text-gray-700 mb-2">
+                        Subreddit
+                    </label>
+                    <input 
+                        type="text" 
+                        id="subreddit" 
+                        placeholder="e.g., Entrepreneur" 
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    >
+                </div>
+
+                <!-- Keyword Input -->
+                <div>
+                    <label for="keyword" class="block text-sm font-medium text-gray-700 mb-2">
+                        Keyword
+                    </label>
+                    <input 
+                        type="text" 
+                        id="keyword" 
+                        placeholder="e.g., pain point" 
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    >
+                </div>
+
+                <!-- Search Button -->
+                <button 
+                    id="searchBtn" 
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200 shadow-sm"
+                >
+                    Search Pain Point Posts
+                </button>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingSearch" class="hidden mt-6 text-center">
+                <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                <p class="mt-2 text-gray-600">Searching Reddit...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="hidden mt-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+                <p class="text-red-800"></p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="hidden mt-8">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-6">High-Upvote Posts</h2>
+            <div id="postsList" class="space-y-4">
+                <!-- Posts will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Execution Plan Section -->
+        <section id="planSection" class="hidden mt-8">
+            <div class="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-semibold text-gray-900">Execution Plan</h2>
+                    <div class="flex gap-3">
+                        <button 
+                            id="copyBtn" 
+                            class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-lg transition-colors duration-200"
+                        >
+                            Copy
+                        </button>
+                        <button 
+                            id="downloadBtn" 
+                            class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors duration-200"
+                        >
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading Indicator for Plan Generation -->
+                <div id="loadingPlan" class="hidden text-center py-12">
+                    <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+                    <p class="mt-4 text-gray-600">Generating execution plan with AI...</p>
+                </div>
+
+                <!-- Plan Content -->
+                <div id="planContent" class="prose prose-slate max-w-none">
+                    <!-- Markdown content will be rendered here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl mx-auto px-6 py-8 mt-12 border-t border-gray-200">
+        <p class="text-center text-gray-500 text-sm">
+            Powered by Reddit API and Mistral AI
+        </p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Wrangler configuration for Mistral AI Worker
+# Run: wrangler deploy --config wrangler-mistral.toml
+
+name = "mistral-worker"
+main = "mistral-worker.js"
+compatibility_date = "2024-01-01"
+
+# Workers configuration
+workers_dev = true
+
+# KV Namespace binding
+# You need to create a KV namespace first: wrangler kv:namespace create "TOKEN_STORAGE"
+# Then update the id below with the generated namespace ID
+[[kv_namespaces]]
+binding = "TOKEN_STORAGE"
+id = "7dc941a3b7be4970bf0257669f29e19c"
+
+# Environment variables
+# Set your Mistral API key using: wrangler secret put MISTRAL_API_KEY --config wrangler-mistral.toml
+# Or configure it in the Cloudflare dashboard
+
+# Route configuration (update after getting your domain)
+# routes = [
+#   { pattern = "mistral-worker.YOUR_SUBDOMAIN.workers.dev", custom_domain = true }
+# ]
+
+# [env.production]
+# vars = { ENVIRONMENT = "production" }

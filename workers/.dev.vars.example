@@ -1,0 +1,6 @@
+# Local Development Environment Variables
+# Copy this file to .dev.vars and add your actual API key
+
+# Mistral AI API Key
+# Get your key from: https://console.mistral.ai
+MISTRAL_API_KEY=your_mistral_api_key_here
